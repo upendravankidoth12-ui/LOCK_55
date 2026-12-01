@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <title>NEXLOCK | Smart Access</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">N</span><span>NEX<span class="accent">LOCK</span><small>SMART ACCESS SYSTEM</small></span></a>
+      <div class="top-right"><span class="live-dot"></span><span id="topStatus">SECURE ACCESS</span></div>
+    </header>
+
+    <section id="loginView" class="login-layout">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> NEXT-GEN HOME SECURITY</div>
+        <h1>Your door.<br><em>Your control.</em></h1>
+        <p>One secure dashboard for smart entry, RFID activity and remote access.</p>
+        <div class="feature-line"><span>⌁</span> ESP32 CONNECTIVITY <i></i><span>◈</span> RFID AUTHENTICATION <i></i><span>◎</span> REMOTE ACCESS</div>
+      </div>
+      <div class="login-card">
+        <div class="card-icon">⌑</div><div class="eyebrow">MEMBER ACCESS</div>
+        <h2>Welcome back</h2><p class="muted">Sign in to manage your NEXLOCK device.</p>
+        <form id="loginForm">
+          <label>USERNAME</label><input id="username" autocomplete="username" placeholder="Enter your username" required>
+          <label>PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+          <button class="primary full" type="submit">SIGN IN <span>→</span></button>
+          <div id="loginError" class="error"></div>
+        </form>
+        <div class="secure-note">▣ &nbsp; Protected team access</div>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="dashboard hidden">
+      <div class="welcome-row"><div><div class="eyebrow">CONTROL CENTER / OVERVIEW</div><h1>Good to see you<span class="accent">.</span></h1><p class="muted">Monitor and manage your connected door lock.</p></div><div class="user-chip"><span class="avatar">●</span><span><b id="userName">Member</b><small id="userRole">TEAM MEMBER</small></span><button id="logoutBtn" class="logout">↗</button></div></div>
+      <div class="status-strip"><span><i class="live-dot"></i> DEVICE CONNECTION</span><b id="connectionText">CHECKING...</b><span class="strip-right" id="lastUpdated">Awaiting device data</span></div>
+      <div class="main-grid">
+        <article class="panel lock-panel">
+          <div class="panel-head"><div><div class="eyebrow">01 / ACCESS CONTROL</div><h2>Door lock</h2></div><span class="mini-icon">⌑</span></div>
+          <div class="lock-visual" id="lockVisual"><div class="ring"><div class="lock-symbol" id="lockSymbol">⌑</div></div></div>
+          <div class="lock-state" id="lockState">STATUS UNKNOWN</div><p class="muted center" id="lockHint">Connect your ESP32 device to view its state.</p>
+          <div class="button-row"><button id="lockBtn" class="primary" disabled>LOCK DOOR</button><button id="unlockBtn" class="secondary" disabled>UNLOCK DOOR</button></div>
+          <div class="warning">⚠ Only operate the lock when the doorway is clear.</div>
+        </article>
+        <article class="panel rfid-panel">
+          <div class="panel-head"><div><div class="eyebrow">02 / AUTHENTICATION</div><h2>RFID status</h2></div><span class="mini-icon">◈</span></div>
+          <div class="rfid-graphic"><div class="rfid-card"><span>◈</span><small>NEXLOCK</small></div><div class="signal s1"></div><div class="signal s2"></div><div class="signal s3"></div></div>
+          <div class="rfid-status" id="rfidStatus">WAITING FOR READER</div>
+          <p class="muted center" id="rfidHint">RFID information will appear when your Blynk pin is configured.</p>
+          <div class="info-row"><span>Reader</span><b>RC522</b></div><div class="info-row"><span>Controller</span><b>ESP32</b></div>
+        </article>
+      </div>
+      <div class="bottom-grid">
+        <article class="panel"><div class="panel-head"><div><div class="eyebrow">03 / SYSTEM</div><h3>System overview</h3></div><span class="mini-icon">⌘</span></div><div class="system-row"><span>Cloud connection</span><b id="cloudState">Checking</b></div><div class="system-row"><span>Access mode</span><b>Team dashboard</b></div><div class="system-row"><span>Voice feedback</span><b id="voiceState">Enabled</b></div></article>
+        <article class="panel voice-panel"><div class="panel-head"><div><div class="eyebrow">04 / VOICE FEEDBACK</div><h3>Voice assistant</h3></div><span class="mini-icon">♫</span></div><p class="muted">Hear an English confirmation when you lock or unlock the door.</p><div class="voice-control"><span>English voice</span><label class="switch"><input type="checkbox" id="voiceToggle" checked><span></span></label></div><button class="text-btn" id="testVoice">▶ TEST VOICE</button></article>
+      </div>
+      <div id="adminPanel" class="panel admin-panel hidden"><div class="panel-head"><div><div class="eyebrow">ADMINISTRATOR</div><h3>Team access</h3></div><span class="admin-tag">ADMIN</span></div><p class="muted">Accounts are managed securely through the Render environment variable USERS_JSON.</p><div id="userList" class="user-list"></div></div>
+      <footer> NEXLOCK <span>•</span> SMART ACCESS PLATFORM <span class="footer-right">SECURITY STARTS AT YOUR DOOR</span></footer>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body></html>
